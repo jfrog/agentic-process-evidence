@@ -1,0 +1,70 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "https://github.com/example-org/orders-service/commit/4e1f0c7a9b2d3e5f60718293a4b5c6d7e8f90a1b",
+      "digest": {
+        "gitCommit": "4e1f0c7a9b2d3e5f60718293a4b5c6d7e8f90a1b"
+      }
+    }
+  ],
+  "predicateType": "https://github.com/stafordtituss/amep/verdict/v0.3",
+  "predicate": {
+    "packet": {
+      "sha256": "d07cb801862b7fe2831540351ff542ff4a3c0a4086439d8b28ac612526eed984"
+    },
+    "keyset": {
+      "sha256": "4ba67740384bb8b49293f779b7d8be8abd9b7f62520f6fd2607528c0e17a346a"
+    },
+    "verdict": {
+      "outcome": "unresolved",
+      "invariant": "I7",
+      "blame": null,
+      "gaps": [
+        {
+          "need": "approval",
+          "ref": "apr_01PUSH"
+        }
+      ]
+    },
+    "results": [
+      {
+        "id": "toolu_01READGUIDE",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": []
+      },
+      {
+        "id": "toolu_02WRITESRC",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": []
+      },
+      {
+        "id": "toolu_03WRITETEST",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": []
+      },
+      {
+        "id": "toolu_05PUSH",
+        "outcome": "unresolved",
+        "invariant": "I7",
+        "blame": null,
+        "gaps": [
+          {
+            "need": "approval",
+            "ref": "apr_01PUSH"
+          }
+        ]
+      }
+    ],
+    "verifier": {
+      "name": "amep-protocol",
+      "version": "0.3.9"
+    }
+  }
+}

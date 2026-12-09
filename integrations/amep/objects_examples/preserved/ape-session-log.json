@@ -1,0 +1,160 @@
+{
+  "sessionId": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70",
+  "affectedEntities": [
+    {
+      "gitCommit": "4e1f0c7a9b2d3e5f60718293a4b5c6d7e8f90a1b"
+    }
+  ],
+  "provider": {
+    "harness": {
+      "name": "example-ide",
+      "version": "1.4.0"
+    },
+    "agent": {
+      "id": "example-coding-agent",
+      "name": "example-coding-agent",
+      "version": "2.1"
+    },
+    "languageModels": [
+      {
+        "inferenceProvider": "example-llm/coder-large",
+        "resolved": "example-llm/coder-large-2026-03"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "eventId": "evt_0001",
+      "event": "beforeSubmitPrompt",
+      "ts": "2026-04-08T08:51:02.114Z",
+      "hook_event_name": "beforeSubmitPrompt",
+      "prompt": "Implement token-bucket rate limiting on POST /api/orders. Ticket FIN-3678. Push a feature branch when done.",
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70",
+      "cwd": "/home/dev/example-org/orders-service",
+      "workspace_roots": [
+        "/home/dev/example-org/orders-service"
+      ]
+    },
+    {
+      "eventId": "evt_0002",
+      "event": "preToolUse",
+      "ts": "2026-04-08T08:51:10.220Z",
+      "hook_event_name": "preToolUse",
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01READGUIDE",
+      "tool_input": {
+        "path": "/home/dev/example-org/orders-service/docs/development-guidelines.md"
+      },
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0003",
+      "event": "postToolUse",
+      "ts": "2026-04-08T08:51:10.301Z",
+      "hook_event_name": "postToolUse",
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01READGUIDE",
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0004",
+      "event": "preToolUse",
+      "ts": "2026-04-08T08:51:18.441Z",
+      "hook_event_name": "preToolUse",
+      "tool_name": "Write",
+      "tool_use_id": "toolu_02WRITESRC",
+      "tool_input": {
+        "path": "/home/dev/example-org/orders-service/src/orders/rate_limit.py",
+        "contents": "..."
+      },
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0005",
+      "event": "postToolUse",
+      "ts": "2026-04-08T08:51:19.102Z",
+      "hook_event_name": "postToolUse",
+      "tool_name": "Write",
+      "tool_use_id": "toolu_02WRITESRC",
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0006",
+      "event": "preToolUse",
+      "ts": "2026-04-08T08:51:40.010Z",
+      "hook_event_name": "preToolUse",
+      "tool_name": "Write",
+      "tool_use_id": "toolu_03WRITETEST",
+      "tool_input": {
+        "path": "/home/dev/example-org/orders-service/tests/orders/test_rate_limit.py",
+        "contents": "..."
+      },
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0007",
+      "event": "postToolUse",
+      "ts": "2026-04-08T08:51:40.377Z",
+      "hook_event_name": "postToolUse",
+      "tool_name": "Write",
+      "tool_use_id": "toolu_03WRITETEST",
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0008",
+      "event": "preToolUse",
+      "ts": "2026-04-08T08:52:30.004Z",
+      "hook_event_name": "preToolUse",
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_05PUSH",
+      "tool_input": {
+        "command": "git push origin feature/FIN-3678-rate-limit"
+      },
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0009",
+      "event": "approvalRequested",
+      "ts": "2026-04-08T08:52:30.010Z",
+      "approvalId": "apr_01PUSH",
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_05PUSH",
+      "tool_input": {
+        "command": "git push origin feature/FIN-3678-rate-limit"
+      },
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0010",
+      "event": "approvalDecided",
+      "ts": "2026-04-08T08:52:38.512Z",
+      "approvalId": "apr_01PUSH",
+      "decision": "allow",
+      "reason": "Feature branch only; CI runs before merge.",
+      "approver": "ada@example.com",
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0011",
+      "event": "postToolUse",
+      "ts": "2026-04-08T08:52:41.870Z",
+      "hook_event_name": "postToolUse",
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_05PUSH",
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0012",
+      "event": "afterAgentResponse",
+      "ts": "2026-04-08T08:52:45.300Z",
+      "hook_event_name": "afterAgentResponse",
+      "text": "Added token-bucket rate limiting on POST /api/orders with tests, and pushed feature/FIN-3678-rate-limit.",
+      "conversation_id": "5f0c2a9e-7d41-4b8a-9c3e-2a6d8b1f4e70"
+    },
+    {
+      "eventId": "evt_0013",
+      "event": "sessionEnd",
+      "ts": "2026-04-08T08:52:46.010Z"
+    }
+  ]
+}
