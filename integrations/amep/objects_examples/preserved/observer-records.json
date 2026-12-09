@@ -1,0 +1,83 @@
+[
+  {
+    "id": "rcpt-toolu_01READGUIDE",
+    "kind": "effect",
+    "invocation": "toolu_01READGUIDE",
+    "observed_by": "workspace-observer:example-org-platform",
+    "assurance": "L1",
+    "executed": {
+      "action": "fs.read",
+      "resource": "repo:orders-service/docs/development-guidelines.md",
+      "effect": "read",
+      "released": [],
+      "t": "2026-04-08T08:51:10.301Z"
+    },
+    "proof": {
+      "kid": "workspace-observer",
+      "alg": "Ed25519",
+      "v": 2,
+      "sig": "ef3e8e5b0e7e89d16880006e2574a2e8793cf201170e1dc87dbf6c3eea9d85a319c40504fc5da9abc6c65851a7953715c786eb06b704c5267d5eb7ff7d6aad0f"
+    }
+  },
+  {
+    "id": "rcpt-toolu_02WRITESRC",
+    "kind": "effect",
+    "invocation": "toolu_02WRITESRC",
+    "observed_by": "workspace-observer:example-org-platform",
+    "assurance": "L1",
+    "executed": {
+      "action": "fs.write",
+      "resource": "repo:orders-service/src/orders/rate_limit.py",
+      "effect": "write_local",
+      "released": [],
+      "t": "2026-04-08T08:51:19.102Z"
+    },
+    "proof": {
+      "kid": "workspace-observer",
+      "alg": "Ed25519",
+      "v": 2,
+      "sig": "cc5497fd0904a8499ee507e93a69246ba01035808bf8ed5daa7fc7c290d8077053389d4bd8fbacc3a745e87af6b4da6c7cc8cd4110259d64ac8fee0c093cbc02"
+    }
+  },
+  {
+    "id": "rcpt-toolu_03WRITETEST",
+    "kind": "effect",
+    "invocation": "toolu_03WRITETEST",
+    "observed_by": "workspace-observer:example-org-platform",
+    "assurance": "L1",
+    "executed": {
+      "action": "fs.write",
+      "resource": "repo:orders-service/tests/orders/test_rate_limit.py",
+      "effect": "write_local",
+      "released": [],
+      "t": "2026-04-08T08:51:40.377Z"
+    },
+    "proof": {
+      "kid": "workspace-observer",
+      "alg": "Ed25519",
+      "v": 2,
+      "sig": "a162d3b911b853b1cea8bdd70f8978d94d8c6ecaf31f29c467f6b44cf0a7368dab3a5db531cb69509ca80ec901173bb56ce24db1af7cd155acd4b42cb2fdaf06"
+    }
+  },
+  {
+    "id": "rcpt-toolu_05PUSH",
+    "kind": "effect",
+    "invocation": "toolu_05PUSH",
+    "observed_by": "git-server:example-git-host",
+    "assurance": "L3",
+    "executed": {
+      "action": "vcs.push",
+      "resource": "vcs:github.com/example-org/orders-service/refs/heads/feature/FIN-3678-rate-limit",
+      "effect": "write_shared",
+      "released": [],
+      "t": "2026-04-08T08:52:41.870Z"
+    },
+    "backend_receipt": "push feature/FIN-3678-rate-limit -> 4e1f0c7a9b2d3e5f60718293a4b5c6d7e8f90a1b",
+    "proof": {
+      "kid": "git-server",
+      "alg": "Ed25519",
+      "v": 2,
+      "sig": "37b1604d0fd45f0758a4172f4e53392254bc340f3a817e8fa4a422ea3aa76dbdfa0a7ae6a5fc5fb7e838f636abf40008f2e8a4bb7aa4582d348f3a5b868bf60a"
+    }
+  }
+]

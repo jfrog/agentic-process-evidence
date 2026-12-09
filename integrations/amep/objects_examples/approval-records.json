@@ -1,0 +1,17 @@
+[
+  {
+    "id": "apr_01PUSH",
+    "kind": "approval",
+    "effect_digest": "718290102733e075ab38ee2ba6920d24f699c263b8e15706e00d39488b5a67d7",
+    "presence": "webauthn",
+    "approver": "ada@example.com",
+    "nbf": "2026-04-08T08:52:30.000Z",
+    "expiry": "2026-04-08T08:57:30.000Z",
+    "proof": {
+      "kid": "approver-ada",
+      "alg": "Ed25519",
+      "v": 2,
+      "sig": "4d61b0b6a34902e1be9603c7f1cfabe51e42bb61f86a02f0c77ec0609f78778d1fd00ad4ac8e25fdd728ecd8cd0099130dcbaae3957a1f1d7412221930a8a50e"
+    }
+  }
+]

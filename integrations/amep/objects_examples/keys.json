@@ -1,0 +1,56 @@
+{
+  "owner-ada": {
+    "kid": "owner-ada",
+    "alg": "Ed25519",
+    "x": "c113e4cb32aceb8399c7ec776b95ba9819124ecf2a9ded91410e7df49a9f3df6",
+    "roles": [
+      "issuer"
+    ],
+    "controller": "ada@example.com"
+  },
+  "ape-runtime": {
+    "kid": "ape-runtime",
+    "alg": "Ed25519",
+    "x": "749a48773957866fc30d387ed2a4fa152765af8718e288bfb940a82988480391",
+    "roles": [
+      "host"
+    ],
+    "operator": "example-org-dev-workstation"
+  },
+  "workspace-observer": {
+    "kid": "workspace-observer",
+    "alg": "Ed25519",
+    "x": "5c1e11c0d5d82ac418069c5c66519a31bc212a47128c6c46d0f2c67e27143cd4",
+    "roles": [
+      "observer"
+    ],
+    "operator": "example-org-platform"
+  },
+  "git-server": {
+    "kid": "git-server",
+    "alg": "Ed25519",
+    "x": "9eac9bae16c3d2d62a9c7c6d22cdbc8ecfbdfd4f3956f3a9ad1958290416d4bd",
+    "roles": [
+      "observer"
+    ],
+    "operator": "example-git-host"
+  },
+  "approver-ada": {
+    "kid": "approver-ada",
+    "alg": "Ed25519",
+    "x": "a2a8fa4c2716e24768efca589a7c42d115e7a94d33fa38e2c32227ba9a57ec8d",
+    "roles": [
+      "approver"
+    ],
+    "controller": "ada@example.com"
+  },
+  "ide-hooks": {
+    "kid": "ide-hooks",
+    "alg": "Ed25519",
+    "x": "b26ab5c5959603deb10c01939a10a37acf28b1ce9a3688a36dec266f6047bc7c",
+    "roles": [
+      "observer"
+    ],
+    "operator": "example-org-dev-workstation"
+  }
+}

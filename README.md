@@ -165,6 +165,7 @@ How existing tools produce or consume the entities of this standard.
 | Integration | What it provides | How it plugs in |
 | ----------- | ---------------- | --------------- |
 | [Testigo](./integrations/testigo/README.md) | Signed session logs: a hash-chained, DSSE-signed, selectively disclosable session log with per-action human approval decisions | A packet is a `sessionsLogs[]` entry, or the subject when the process is one session |
+| [AMEP](./integrations/amep/README.md) | Authority verdicts: whether each action in a session stayed within the authority the owner delegated, checked by a third party, with the missing evidence named when it can't be decided | A second in-toto statement on the same subject as the process evidence; a gate admits `preserved`, blocks `violated`, routes `unresolved` to human review |
 
 
 ---
