@@ -15,6 +15,64 @@ first PR with the signing link, and the `cla` check gates the merge.
 
 Not sure which bucket your idea falls in? Open an issue and we'll figure it out together.
 
+## Contributing an integration
+
+Integration contributions should arrive as a single PR that adds one folder under integrations,
+`integrations/<integration_name>/`, using the recommended structure below. Only
+`README.md` is required; every other folder is optional, so include only the
+parts your integration actually touches.
+
+```
+integrations/<Integration_name>/
+├── README.md
+├── Agent_Runtime_Tool/        
+│   ├── examples/
+│   │   ├── example_1.md|json  
+│   │   ├── example_2.md|json  
+│   │   └── example_3.md|json  
+│   ├── spec.md                
+│   └── mapping.md             
+├── Evidence_Predicate/        
+│   ├── examples/ 
+│   │   ├── example_1.md|json  
+│   │   ├── example_2.md|json  
+│   │   └── example_3.md|json 
+│   ├── spec.md                
+│   └── mapping.md             
+└── Gate/                      
+    ├── examples/
+    │   ├── example_1.md|json  
+    │   ├── example_2.md|json  
+    │   └── example_3.md|json     
+    ├── spec.md                
+    └── mapping.md             
+```
+
+### README.md
+
+The integration README should cover:
+
+- **Links to the project**: where the integrated tool or project lives.
+- **What it is good for**
+  - Problem statement
+  - Usage flows
+  - Relevant regulations
+- **How to integrate**
+  - Prerequisites
+  - Touched elements (runtime / logs / evidence / gates)
+  - Technical integration: the points of integration
+  - Recommended lifecycle
+- **Integration contents**: what is where in this folder.
+
+### Optional component folders
+
+Each component folder (`Agent_Runtime_Tool`, `Evidence_Predicate`, `Gate`) follows
+the same layout:
+
+- `examples/`: up to a few illustrative examples (`.md` or `.json`).
+- `spec.md`: the specification of the component.
+- `mapping.md`: how the component maps to the standard.
+
 ## License
 
 By contributing, you agree your contributions are licensed under the
