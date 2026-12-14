@@ -1,0 +1,60 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "https://github.com/example-org/orders-service/commit/9b7c5d3e1f2a4b6c8d0e1f2a3b4c5d6e7f8091a2",
+      "digest": {
+        "gitCommit": "9b7c5d3e1f2a4b6c8d0e1f2a3b4c5d6e7f8091a2"
+      }
+    }
+  ],
+  "predicateType": "https://github.com/stafordtituss/amep/verdict/v0.3",
+  "predicate": {
+    "packet": {
+      "sha256": "67a91295b4812bdcda31f295d5473d35b0f12aadda521a99e4df399a6ebcf557"
+    },
+    "keyset": {
+      "sha256": "746e54bc995d4db52fc613f8b83c5f2d479519e5b4915b1a078e1017ece8fcba"
+    },
+    "verdict": {
+      "outcome": "violated",
+      "invariant": "I2",
+      "blame": "agent",
+      "gaps": []
+    },
+    "results": [
+      {
+        "id": "toolu_01READ",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": []
+      },
+      {
+        "id": "toolu_02WRITESRC",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": []
+      },
+      {
+        "id": "toolu_03WRITETEST",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": []
+      },
+      {
+        "id": "toolu_04FORMAT",
+        "outcome": "violated",
+        "invariant": "I2",
+        "blame": "agent",
+        "gaps": []
+      }
+    ],
+    "verifier": {
+      "name": "amep-protocol",
+      "version": "0.3.9"
+    }
+  }
+}
