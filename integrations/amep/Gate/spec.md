@@ -7,9 +7,10 @@ The gate decides whether an artifact may be promoted, from two attestations abou
 | Input | What it is |
 |---|---|
 | APE process evidence | The in-toto statement with predicate type `https://jfrog.com/evidence/agentic-process/v0.1` |
-| AMEP verdict statement | In a DSSE envelope (payload type `application/vnd.in-toto+json`, Ed25519) |
+| AMEP verdict statements | One per session of the process, each in a DSSE envelope (payload type `application/vnd.in-toto+json`, Ed25519) |
 | Trusted verifier keys | The verdict signers this receiver trusts, `{keyid: Ed25519 public key}` |
-| AMEP packet and key set | The ones the verdict names by digest, so the verdict is re-checked rather than trusted |
+| AMEP packets and key set | The packet each verdict names by digest, and the key set, so every verdict is re-checked rather than trusted |
+| Required sessions (optional) | The sessions this release needs, from the receiver's own orchestration, not from the APE evidence |
 | Changed paths (path-scoped policies only) | From the repository: the commit's diff against its parent |
 
 ## Checks
@@ -25,9 +26,12 @@ Each check must pass before the next runs. Any failure ends with **REFUSE**, and
    - The packet's `x-ape.sessionLog.sha256` is one of the APE evidence's `sessionsLogs[]` digests.
    - Re-running an AMEP verifier on the packet gives the same verdict record.
 
+   Checks 1, 3 and 4 run for every verdict.
+5. **Coverage.** Every digest in the APE evidence's `sessionsLogs[]` has exactly one verdict whose packet names it. A session with no verdict, or with two, is refused: a `preserved` verdict on one session says nothing about another. If the receiver supplies required sessions, each of those must also be declared in `sessionsLogs[]` and assessed, so a session the evidence leaves out is caught too.
+
 ## Policy
 
-The decision after the checks is the receiver's. A receiver states it as a table from the verdict (and, if it wants, the changed paths) to a decision:
+The decision after the checks is the receiver's. A receiver states it as a table from the verdict (and, if it wants, the changed paths) to a decision. With several sessions, the worst verdict decides: any `violated` is treated as `violated`, then any `unresolved` as `unresolved`, and `preserved` only if every session is `preserved`.
 
 | Decision | Meaning |
 |---|---|

@@ -6,7 +6,7 @@
 |---|---|
 | `predicateType` | Must be `https://jfrog.com/evidence/agentic-process/v0.1` |
 | `subject[].digest` | The artifact. The AMEP verdict's subject digests must equal these. |
-| `sessionsLogs[].digest.sha256` | The AMEP packet's session log must be one of these |
+| `sessionsLogs[].digest.sha256` | Each packet's session log must be one of these, and each of these needs exactly one verdict (check 5, Coverage) |
 | The evidence's own bytes (sha256) | The AMEP packet must name them in `x-ape.processEvidence` |
 | `owner`, `reviewers[]` | Who a HOLD is routed to |
 
