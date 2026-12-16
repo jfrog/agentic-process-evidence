@@ -1,0 +1,58 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "uri": "https://myorg.jfrog.io/artifactory/agentic-session-logs/a1b2c3d4-e5f6-7890-abcd-ef1234567890.json",
+      "digest": {
+        "sha256": "7c3a1f8e2d94b0c6a15e89d3f4b2a7c0e91d6b48a3f5c2e7d1b9a0c4e6f8d2a1"
+      }
+    }
+  ],
+  "predicateType": "https://jfrog.com/evidence/agentic-process/v0.1",
+  "predicate": {
+    "processType": "claim-check",
+    "provider": {
+      "harness": {
+        "name": "dunstan",
+        "version": "0.1.26"
+      }
+    },
+    "custom": {
+      "commit": {
+        "uri": "https://github.com/BargLabs/cejel/commit/35d6201d00cf926f9af10df61bfec05b6624ee12",
+        "digest": {
+          "gitCommit": "35d6201d00cf926f9af10df61bfec05b6624ee12"
+        }
+      },
+      "dunstan": {
+        "record": {
+          "uri": "https://raw.githubusercontent.com/BargLabs/dunstan/8b1b5b0ed4ee9320d49f71632fd2afa7c0554f94/cases/cejel-408-closes/record.json",
+          "digest": {
+            "sha256": "3828b35cedf49271c0dac8f44ebc1af8922850b0d7fd48b8a8f14623091f2a26"
+          },
+          "mediaType": "application/vnd.in-toto+json"
+        },
+        "predicateType": "https://barglabs.ai/dunstan/record/v0.1",
+        "verdict": "pass",
+        "claims": {
+          "pass": 4,
+          "fail": 0,
+          "unverifiable": 0
+        },
+        "checker": {
+          "name": "dunstan",
+          "version": "0.1.26",
+          "digest": {
+            "sha256": "6f6bbd1420a931a930e87bf0856b12a65c0fdc5c4df0c6ba6b92db30c5ffde60"
+          }
+        }
+      }
+    },
+    "result": "ALIGNED",
+    "owner": "platform-agent-ops@myorg.com",
+    "startTimestamp": "2026-04-08T09:10:50.000Z",
+    "endTimestamp": "2026-04-08T09:10:52.000Z"
+  },
+  "createdAt": "2026-04-08T09:11:10.000Z",
+  "createdBy": "dunstan"
+}
