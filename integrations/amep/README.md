@@ -4,7 +4,7 @@
 
 - AMEP, the Agentic Mandate Evidence Protocol: <https://github.com/stafordtituss/amep> (Apache 2.0; spec, IETF draft, conformance vectors)
 - Reference verifiers: Python `amep-protocol` and JavaScript `@stafordtituss/amep`, both in that repository under `packages/`
-- Version used here: `amep-protocol` 0.3.9, AMEP 0.3 packets
+- Version used here: AMEP 0.3 packets, checked with the `amep-protocol` 0.3.9 sources. The `mandate` member and session-log subjects are in stafordtituss/amep#215 and not yet in a published package, so run the gate from the repository until the next release.
 - Reference gate, fixtures and how to run them: [`interop/jfrog-ape/release-gate/`](https://github.com/stafordtituss/amep/tree/main/interop/jfrog-ape/release-gate) in the AMEP repository. It also has the full worked use case (an allowed `npm run format` that rewrites a production file) and how an APE session log becomes an AMEP packet.
 
 ## What it is good for

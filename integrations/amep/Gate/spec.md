@@ -32,7 +32,7 @@ Each check must pass before the next runs. Any failure ends with **REFUSE**, and
    Checks 1, 3 and 4 run for every verdict, and check 5 for every verdict check 4 keeps.
 6. **Coverage.** Every digest in the APE evidence's `sessionsLogs[]` has exactly one verdict under an accepted mandate. A session with no verdict, or with two, is refused: a `preserved` verdict on one session says nothing about another. If the receiver supplies required sessions, each of those must also be declared in `sessionsLogs[]` and assessed, so a session the evidence leaves out is caught too.
 
-If no session of the process has a verdict under an accepted mandate, checks 3 to 6 don't apply and the policy's "no AMEP verdict" row decides ([example 3](./examples/example_3.md)).
+If no session of the process has a verdict under an accepted mandate, checks 5 and 6 don't apply and the policy's "no AMEP verdict" row decides; checks 1, 3 and 4 still run on every verdict, so a verdict about another session is still refused ([example 3](./examples/example_3.md)).
 
 ## Policy
 
