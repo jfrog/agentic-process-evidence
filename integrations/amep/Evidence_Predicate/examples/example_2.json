@@ -2,14 +2,21 @@
   "_type": "https://in-toto.io/Statement/v1",
   "subject": [
     {
-      "name": "https://github.com/example-org/orders-service/commit/9b7c5d3e1f2a4b6c8d0e1f2a3b4c5d6e7f8091a2",
+      "uri": "https://example-org.jfrog.io/artifactory/agentic-session-logs/7a1d3c5e-9b2f-4e6a-8c0d-1f3b5d7e9a20.json",
       "digest": {
-        "gitCommit": "9b7c5d3e1f2a4b6c8d0e1f2a3b4c5d6e7f8091a2"
+        "sha256": "af2a1b044358eee62af13980ae20a80780a7d018cc1204dde81696ba8f5ea85e"
       }
     }
   ],
   "predicateType": "https://github.com/stafordtituss/amep/verdict/v0.3",
   "predicate": {
+    "mandate": {
+      "name": "scope-FIN-3678",
+      "uri": "https://example-org.jfrog.io/artifactory/agentic-scopes/scope-FIN-3678.json",
+      "digest": {
+        "sha256": "13ac068c1c8dbbcb3a9084106c4343c963b934184b3de6d801be65ee6d6abbc3"
+      }
+    },
     "packet": {
       "sha256": "67a91295b4812bdcda31f295d5473d35b0f12aadda521a99e4df399a6ebcf557"
     },

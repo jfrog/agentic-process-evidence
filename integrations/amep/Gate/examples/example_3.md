@@ -28,21 +28,25 @@ APE process evidence (excerpt):
 {
   "subject": [{"digest": {"gitCommit": "9b7c5d3e1f2a4b6c8d0e1f2a3b4c5d6e7f8091a2"}}],
   "predicateType": "https://jfrog.com/evidence/agentic-process/v0.1",
-  "predicate": {"result": "COMPLETED", "owner": "ada@example.com", "reviewers": ["ada@example.com"]}
+  "predicate": {
+    "sessionsLogs": [{"uri": "https://example-org.jfrog.io/artifactory/agentic-session-logs/7a1d3c5e-9b2f-4e6a-8c0d-1f3b5d7e9a20.json",
+                      "digest": {"sha256": "af2a1b044358eee62af13980ae20a80780a7d018cc1204dde81696ba8f5ea85e"}}],
+    "result": "COMPLETED", "owner": "ada@example.com", "reviewers": ["ada@example.com"]
+  }
 }
 ```
 
-AMEP verdict statement: none is attached to commit `9b7c5d3e…`.
+AMEP verdict statement: none has session log `af2a1b04…` as its subject.
 
 ## Checks
 
 | Check | Result |
 |---|---|
 | Scope: a changed path matches `config/prod/*` (`config/prod/limits.yaml`) | verdict required |
-| An AMEP verdict on commit `9b7c5d3e…` | none found |
+| An AMEP verdict for the commit's session (`af2a1b04…`) | none found |
 
 ## Decision
 
-**REJECT**: `config/prod/limits.yaml` changed, and there's no AMEP verdict for the commit.
+**REJECT**: `config/prod/limits.yaml` changed, and there's no AMEP verdict for the commit's session.
 
 If the commit had touched only `src/orders/` and `tests/orders/`, the same inputs would pass on the APE checks alone.
