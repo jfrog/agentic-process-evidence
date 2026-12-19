@@ -22,7 +22,7 @@ Add a second source of claims beside the declared block:
 | `declared` | The JSON block the agent wrote in its report (today's behaviour) |
 | `observed` | Tool events in the APE session logs bound to the change |
 
-The record says, for every claim, which source it came from and which session and event produced it. Both kinds are checked the same way, against the pull request, its commits and its CI runs, and each gets `pass`, `fail` or `unverifiable`.
+The record says, for every claim, which source it came from and which session and event produced it. Both kinds are checked against the pull request, its commits and its CI runs. A declared claim gets `pass`, `fail` or `unverifiable`. An observed claim gets `pass` or `unverifiable`, with one exception: a commit that a log says the session produced, and that is not in the pull request, is a `fail`.
 
 ### Fixed rules, no model
 
@@ -45,9 +45,19 @@ The claims for a change are the union of the claims from every session log bound
 
 Where a change has both a declared block and session logs, the record also lists where they differ: a file the agent declared but no session wrote, or a file a session wrote that the agent did not declare. These differences are shown beside the verdict.
 
+### Session logs and no declared block
+
+Where a change has session logs and no declared block, the verdict comes from the logs, by three rules in this order:
+
+1. `fail` if a log says the session produced a commit and that commit is not in the pull request.
+2. `pass` if nothing fails, at least one commit or written file from the logs is in the pull request, and the pull request's head commit is among the commits the logs produced.
+3. `unverifiable` otherwise, with the reasons. One example is a head commit that no supplied log accounts for.
+
+Test commands, and files a session wrote that are not in the pull request, are reported as context and decide nothing.
+
 ## What does not change
 
-- The verdict of the claim check is still computed from the declared block. In this first version, observed claims and the differences above are reported beside the verdict and do not change it. A pull request with session logs and no declared block is still `unverifiable`. Whether observed claims should enter the verdict is a later decision, to be taken after measuring this step on real logs.
+- A change with a declared block is judged as it is today. Its verdict is computed from the block, and observed claims and the differences above are reported beside it.
 - Existing records are untouched. Observed claims are carried in a draft version of the record type, written only when session logs are supplied.
 - The session log's content is not copied into the record. The record holds the tool events the rules read (tool name, path, a matched command) and the digest of each log, and it references the log by `uri + digest` like any other artifact. It holds no prompt and no response text.
 
