@@ -1,0 +1,77 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "uri": "https://example-org.jfrog.io/artifactory/agentic-session-logs/3e5a7c9b-1d2f-4a6c-8e0b-2d4f6a8c0e31.json",
+      "digest": {
+        "sha256": "788178b695aa883947fa391370c7ae120489a07879a9762b5575172ac2b47630"
+      }
+    }
+  ],
+  "predicateType": "https://github.com/stafordtituss/amep/verdict/v0.3",
+  "predicate": {
+    "mandate": {
+      "name": "scope-FIN-3678",
+      "uri": "https://example-org.jfrog.io/artifactory/agentic-scopes/scope-FIN-3678.json",
+      "digest": {
+        "sha256": "13ac068c1c8dbbcb3a9084106c4343c963b934184b3de6d801be65ee6d6abbc3"
+      }
+    },
+    "packet": {
+      "sha256": "73dee6644fc3ce470f2af321342f3c605284eb6d3c2d4c8f5310cebf7319649c"
+    },
+    "keyset": {
+      "sha256": "746e54bc995d4db52fc613f8b83c5f2d479519e5b4915b1a078e1017ece8fcba"
+    },
+    "verdict": {
+      "outcome": "unresolved",
+      "invariant": "I7",
+      "blame": null,
+      "gaps": [
+        {
+          "need": "receipt",
+          "ref": "toolu_04FORMAT"
+        }
+      ]
+    },
+    "results": [
+      {
+        "id": "toolu_01READ",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": []
+      },
+      {
+        "id": "toolu_02WRITESRC",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": []
+      },
+      {
+        "id": "toolu_03WRITETEST",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": []
+      },
+      {
+        "id": "toolu_04FORMAT",
+        "outcome": "unresolved",
+        "invariant": "I7",
+        "blame": null,
+        "gaps": [
+          {
+            "need": "receipt",
+            "ref": "toolu_04FORMAT"
+          }
+        ]
+      }
+    ],
+    "verifier": {
+      "name": "amep-protocol",
+      "version": "0.3.9"
+    }
+  }
+}
